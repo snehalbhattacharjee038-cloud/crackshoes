@@ -1,0 +1,603 @@
+# crackshoes
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CRACK SHOES — Step Into Style</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@300;400;500;600;700&family=Orbitron:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --black: #020408;
+  --deep: #050d15;
+  --white: #eaf4ff;
+  --ng: #aaff00;
+  --nb: #00c8ff;
+  --np: #9f00ff;
+  --fire: #ff4400;
+}
+html { scroll-behavior: smooth; }
+body { background: var(--black); color: var(--white); font-family: 'Rajdhani', sans-serif; overflow-x: hidden; cursor: none; }
+
+/* CURSOR */
+#cur { width:12px;height:12px;background:var(--ng);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:999999;mix-blend-mode:difference;transition:transform .15s; }
+#cur-ring { width:36px;height:36px;border:1.5px solid var(--nb);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:999998;transition:top .1s,left .1s; }
+
+/* INTRO */
+#intro { position:fixed;inset:0;background:#000;z-index:99999;display:flex;align-items:center;justify-content:center;flex-direction:column;overflow:hidden; }
+#intro::before { content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,200,255,.015) 2px,rgba(0,200,255,.015) 4px);pointer-events:none;z-index:2; }
+.i-sweep { position:absolute;width:2px;height:200%;background:linear-gradient(to bottom,transparent,var(--nb),var(--ng),transparent);left:-10%;top:-50%;opacity:0;animation:sweep 1.2s .5s ease-in-out forwards; }
+@keyframes sweep { 0%{left:-5%;opacity:0}20%{opacity:1}100%{left:105%;opacity:0} }
+.i-ring { position:absolute;border-radius:50%;border:1px solid rgba(0,200,255,.3);animation:ring-expand 2s ease-out forwards;opacity:0; }
+.i-ring:nth-child(1){width:200px;height:200px;animation-delay:.2s;border-color:rgba(170,255,0,.35);}
+.i-ring:nth-child(2){width:380px;height:380px;animation-delay:.5s;border-color:rgba(0,200,255,.25);}
+.i-ring:nth-child(3){width:560px;height:560px;animation-delay:.8s;border-color:rgba(159,0,255,.2);}
+@keyframes ring-expand { 0%{transform:scale(.3);opacity:0}50%{opacity:1}100%{transform:scale(1);opacity:.6} }
+.i-floor { position:absolute;bottom:10%;width:500px;height:80px;background:radial-gradient(ellipse,rgba(0,200,255,.4),rgba(170,255,0,.2) 40%,transparent 70%);filter:blur(20px);animation:fl-pulse 2s ease-in-out infinite alternate; }
+@keyframes fl-pulse { from{opacity:.6;transform:scaleX(1)}to{opacity:1;transform:scaleX(1.15)} }
+.i-glow { position:absolute;width:400px;height:200px;background:radial-gradient(ellipse,rgba(0,200,255,.25),transparent 70%);filter:blur(30px);animation:fl-pulse 1.5s ease-in-out infinite alternate; }
+.i-shoe { position:relative;z-index:5;animation:shoe-in 1s .3s cubic-bezier(.16,1,.3,1) both;filter:drop-shadow(0 0 40px rgba(0,200,255,.5)) drop-shadow(0 0 80px rgba(170,255,0,.3)); }
+@keyframes shoe-in { from{opacity:0;transform:translateY(60px) rotateX(20deg)}to{opacity:1;transform:none} }
+.i-brand { position:relative;z-index:5;font-family:'Orbitron',sans-serif;font-weight:900;font-size:clamp(3rem,10vw,8rem);letter-spacing:.25em;margin-top:1.2rem;clip-path:inset(0 100% 0 0);animation:brand-in .9s 1s cubic-bezier(.16,1,.3,1) forwards;color:transparent;-webkit-text-stroke:2px var(--nb); }
+@keyframes brand-in { to{clip-path:inset(0 0% 0 0)} }
+.i-sub { position:relative;z-index:5;font-family:'Rajdhani',sans-serif;font-size:1rem;font-weight:500;letter-spacing:.6em;text-transform:uppercase;color:var(--ng);opacity:0;animation:fade-in .5s 1.8s forwards;margin-top:.4rem; }
+.i-tagline { position:relative;z-index:5;font-family:'Rajdhani',sans-serif;font-size:.8rem;letter-spacing:.35em;text-transform:uppercase;color:rgba(0,200,255,.5);opacity:0;animation:fade-in .5s 2s forwards;margin-top:.3rem; }
+.i-bar-w { position:relative;z-index:5;width:220px;height:2px;background:rgba(255,255,255,.08);margin-top:2rem;overflow:hidden; }
+.i-bar { height:100%;background:linear-gradient(to right,var(--nb),var(--ng));transform:scaleX(0);transform-origin:left;animation:bar-fill 1.2s 1.5s ease-in-out forwards;box-shadow:0 0 10px var(--nb); }
+@keyframes bar-fill { to{transform:scaleX(1)} }
+@keyframes fade-in { to{opacity:1} }
+#intro.exit { animation:intro-out .8s 3.4s cubic-bezier(.76,0,.24,1) forwards; }
+@keyframes intro-out { to{clip-path:inset(0 0 100% 0);opacity:0} }
+
+/* NAV */
+nav { position:fixed;top:0;left:0;right:0;z-index:1000;padding:1.2rem 3rem;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(to bottom,rgba(2,4,8,.96),transparent);backdrop-filter:blur(8px);border-bottom:1px solid rgba(0,200,255,.08);transition:transform .3s; }
+.n-logo { font-family:'Orbitron',sans-serif;font-weight:900;font-size:1.8rem;letter-spacing:.2em;text-decoration:none;color:transparent;-webkit-text-stroke:1.5px var(--nb);text-shadow:0 0 30px rgba(0,200,255,.35); }
+.n-logo span { -webkit-text-stroke-color:var(--ng);color:var(--ng); }
+.n-links { display:flex;gap:2.5rem;list-style:none; }
+.n-links a { font-family:'Rajdhani',sans-serif;font-size:.85rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:rgba(234,244,255,.5);text-decoration:none;transition:color .2s;position:relative; }
+.n-links a::after { content:'';position:absolute;bottom:-4px;left:0;right:0;height:1px;background:var(--ng);transform:scaleX(0);transform-origin:left;transition:transform .3s; }
+.n-links a:hover { color:var(--ng); }
+.n-links a:hover::after { transform:scaleX(1); }
+.n-cart { font-family:'Orbitron',sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;background:transparent;color:var(--ng);border:1.5px solid var(--ng);padding:.6rem 1.5rem;cursor:none;position:relative;overflow:hidden;transition:color .3s;box-shadow:0 0 12px rgba(170,255,0,.15); }
+.n-cart::before { content:'';position:absolute;inset:0;background:var(--ng);transform:translateX(-100%);transition:transform .3s; }
+.n-cart:hover { color:#000; }
+.n-cart:hover::before { transform:translateX(0); }
+.n-cart span { position:relative;z-index:1; }
+
+/* HERO */
+.hero { min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;padding:0 3rem; }
+.h-bg { position:absolute;inset:0;background:radial-gradient(ellipse 55% 70% at 72% 55%,rgba(0,200,255,.1),transparent 60%),radial-gradient(ellipse 40% 50% at 20% 60%,rgba(170,255,0,.07),transparent 55%),radial-gradient(ellipse 80% 80% at 50% 100%,rgba(0,200,255,.07),transparent 50%),linear-gradient(160deg,#020408,#050d15 60%,#020408); }
+.h-grid { position:absolute;inset:0;background-image:linear-gradient(rgba(0,200,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(0,200,255,.04) 1px,transparent 1px);background-size:70px 70px;animation:grid-move 25s linear infinite; }
+@keyframes grid-move { from{transform:translateY(0)}to{transform:translateY(70px)} }
+.h-floor { position:absolute;bottom:8%;right:5%;width:600px;height:160px;pointer-events:none; }
+.h-floor::before { content:'';position:absolute;width:100%;height:100%;background:radial-gradient(ellipse,rgba(170,255,0,.22),transparent 65%);filter:blur(25px);animation:flb 3s ease-in-out infinite alternate; }
+.h-floor::after { content:'';position:absolute;width:80%;height:80%;top:10%;left:10%;background:radial-gradient(ellipse,rgba(0,200,255,.3),transparent 60%);filter:blur(20px);animation:flb 3s 1s ease-in-out infinite alternate; }
+@keyframes flb { from{opacity:.6;transform:scaleX(.9)}to{opacity:1;transform:scaleX(1.1)} }
+.arc { position:absolute;border-radius:50%;right:6%;bottom:8%;pointer-events:none; }
+.arc1 { width:500px;height:500px;border:1.5px solid rgba(0,200,255,.3);animation:arc-spin 8s linear infinite;box-shadow:0 0 15px rgba(0,200,255,.1); }
+.arc2 { width:620px;height:620px;right:calc(6% - 60px);bottom:calc(8% - 60px);border:1px solid rgba(170,255,0,.2);animation:arc-spin 13s linear infinite reverse; }
+@keyframes arc-spin { from{transform:rotate(0)}to{transform:rotate(360deg)} }
+.h-content { position:relative;z-index:3;max-width:50%; }
+.h-eyebrow { font-family:'Orbitron',sans-serif;font-size:.62rem;letter-spacing:.45em;text-transform:uppercase;color:var(--nb);margin-bottom:1.5rem;opacity:0;animation:fade-up .7s .3s forwards;display:flex;align-items:center;gap:.8rem; }
+.h-eyebrow::before { content:'';width:28px;height:1px;background:var(--nb);box-shadow:0 0 6px var(--nb); }
+.h-title { font-family:'Orbitron',sans-serif;font-weight:900;font-size:clamp(2.8rem,7.5vw,8rem);line-height:.88;margin-bottom:.5rem;opacity:0;animation:fade-up .7s .5s forwards; }
+.h-title .t1 { color:var(--white);display:block; }
+.h-title .t2 { display:block;color:transparent;-webkit-text-stroke:2px var(--ng);text-shadow:0 0 40px rgba(170,255,0,.25); }
+.h-title .t3 { display:block;color:var(--nb);text-shadow:0 0 30px rgba(0,200,255,.45); }
+.h-sub { font-family:'Rajdhani',sans-serif;font-size:clamp(.9rem,1.8vw,1.2rem);font-weight:500;letter-spacing:.1em;color:rgba(234,244,255,.5);margin:1.5rem 0 2.5rem;line-height:1.75;max-width:380px;opacity:0;animation:fade-up .7s .7s forwards; }
+.h-ctas { display:flex;gap:1rem;flex-wrap:wrap;opacity:0;animation:fade-up .7s .9s forwards; }
+@keyframes fade-up { from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none} }
+.btn-glow { font-family:'Orbitron',sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;padding:1rem 2.4rem;text-decoration:none;background:linear-gradient(135deg,var(--nb),var(--ng));color:#000;border:none;cursor:none;display:inline-block;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px));box-shadow:0 0 25px rgba(0,200,255,.4),0 0 50px rgba(170,255,0,.12);transition:box-shadow .3s,transform .2s; }
+.btn-glow:hover { box-shadow:0 0 40px rgba(0,200,255,.7),0 0 80px rgba(170,255,0,.3);transform:translateY(-2px); }
+.btn-out { font-family:'Orbitron',sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;padding:1rem 2.4rem;text-decoration:none;background:transparent;color:var(--nb);border:1.5px solid var(--nb);cursor:none;display:inline-block;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px));box-shadow:0 0 15px rgba(0,200,255,.12);transition:all .3s; }
+.btn-out:hover { background:rgba(0,200,255,.1);box-shadow:0 0 30px rgba(0,200,255,.35); }
+.h-shoe { position:absolute;right:2%;top:50%;transform:translateY(-50%);width:52%;max-width:680px;z-index:3;opacity:0;animation:shoe-arrive 1s .4s cubic-bezier(.16,1,.3,1) forwards; }
+@keyframes shoe-arrive { from{opacity:0;transform:translateY(-40%) translateX(80px) rotate(4deg)}to{opacity:1;transform:translateY(-50%) translateX(0) rotate(0)} }
+.h-shoe-inner { animation:shoe-hover 5s ease-in-out infinite;filter:drop-shadow(0 30px 60px rgba(0,200,255,.28)) drop-shadow(0 0 80px rgba(170,255,0,.12)); }
+@keyframes shoe-hover { 0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-18px) rotate(1.5deg)} }
+.ticker-bar { position:absolute;bottom:0;left:0;right:0;border-top:1px solid rgba(0,200,255,.1);background:rgba(2,4,8,.75);backdrop-filter:blur(4px);overflow:hidden;padding:.75rem 0;z-index:3; }
+.ticker-inner { display:flex;gap:0;white-space:nowrap;animation:tick 26s linear infinite;font-family:'Orbitron',sans-serif;font-size:.72rem;letter-spacing:.25em;color:rgba(0,200,255,.4); }
+@keyframes tick { from{transform:translateX(0)}to{transform:translateX(-50%)} }
+.ts { color:var(--ng);margin:0 1.5rem; }
+
+/* BRANDS */
+.brands-sec { padding:7rem 3rem 5rem;position:relative; }
+.sec-lbl { font-family:'Orbitron',sans-serif;font-size:.6rem;letter-spacing:.5em;text-transform:uppercase;color:var(--nb);margin-bottom:.8rem;display:flex;align-items:center;gap:.8rem; }
+.sec-lbl::before { content:'';width:20px;height:1px;background:var(--nb);box-shadow:0 0 6px var(--nb); }
+.sec-t { font-family:'Orbitron',sans-serif;font-weight:900;font-size:clamp(2.2rem,4.5vw,5rem);line-height:.9;margin-bottom:3.5rem; }
+.sec-t em { font-style:normal;color:transparent;-webkit-text-stroke:1.5px rgba(234,244,255,.35); }
+.brands-grid { display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(0,200,255,.07); }
+.br-card { background:var(--deep);padding:2.8rem 2rem;display:flex;flex-direction:column;align-items:center;gap:1rem;position:relative;overflow:hidden;cursor:none;transition:background .4s; }
+.br-card::after { content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(to right,var(--nb),var(--ng));transform:scaleX(0);transition:transform .4s;box-shadow:0 0 10px var(--nb); }
+.br-card:hover::after { transform:scaleX(1); }
+.br-card:hover { background:rgba(0,200,255,.05); }
+.br-icon { width:50px;height:50px;opacity:.3;transition:opacity .3s,filter .3s;filter:brightness(5); }
+.br-card:hover .br-icon { opacity:.9;filter:brightness(5) drop-shadow(0 0 8px var(--nb)); }
+.br-name { font-family:'Orbitron',sans-serif;font-weight:700;font-size:1.05rem;letter-spacing:.12em;opacity:.4;transition:opacity .3s,color .3s; }
+.br-card:hover .br-name { opacity:1;color:var(--ng); }
+.br-tag { font-family:'Rajdhani',sans-serif;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;opacity:.28;transition:opacity .3s; }
+.br-card:hover .br-tag { opacity:.6;color:var(--nb); }
+
+/* MARQUEE */
+.marq-sec { overflow:hidden;padding:4rem 0;border-top:1px solid rgba(0,200,255,.08);border-bottom:1px solid rgba(0,200,255,.08);background:rgba(0,200,255,.015); }
+.marq-row { white-space:nowrap;display:flex;margin-bottom:1rem; }
+.marq-row:first-child { animation:marq 20s linear infinite; }
+.marq-row:last-child { animation:marq 20s linear infinite reverse;margin-bottom:0; }
+@keyframes marq { from{transform:translateX(0)}to{transform:translateX(-50%)} }
+.mw { font-family:'Orbitron',sans-serif;font-weight:900;font-size:3.5rem;letter-spacing:.06em;padding:0 2rem;opacity:.07;display:inline-block;transition:opacity .3s; }
+.mw:hover { opacity:.5; }
+.mw.hi { -webkit-text-stroke:1px var(--ng);color:transparent;opacity:.18; }
+
+/* PRODUCTS */
+.prod-sec { padding:6rem 3rem; }
+.prod-head { display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:3.5rem;flex-wrap:wrap;gap:2rem; }
+.f-tabs { display:flex;gap:.5rem; }
+.ftab { font-family:'Orbitron',sans-serif;font-size:.62rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;padding:.5rem 1.2rem;border:1px solid rgba(0,200,255,.2);background:transparent;color:rgba(234,244,255,.4);cursor:none;clip-path:polygon(0 0,calc(100% - 6px) 0,100% 6px,100% 100%,6px 100%,0 calc(100% - 6px));transition:all .25s; }
+.ftab.active,.ftab:hover { background:rgba(0,200,255,.12);border-color:var(--nb);color:var(--nb);box-shadow:0 0 15px rgba(0,200,255,.18); }
+.prod-grid { display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:1.5rem; }
+.pc { background:linear-gradient(145deg,#070e18,#050d15);border:1px solid rgba(0,200,255,.1);position:relative;overflow:hidden;cursor:none;transition:border-color .4s,box-shadow .4s;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px)); }
+.pc:hover { border-color:rgba(0,200,255,.4);box-shadow:0 0 30px rgba(0,200,255,.1),0 0 60px rgba(170,255,0,.04); }
+.pc-img { aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 80%,rgba(0,200,255,.05),transparent 70%); }
+.pc-img::before { content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 110%,rgba(170,255,0,.07),transparent 60%);opacity:0;transition:opacity .4s; }
+.pc:hover .pc-img::before { opacity:1; }
+.shoe3 { width:88%;transition:transform .5s cubic-bezier(.34,1.56,.64,1),filter .5s;filter:drop-shadow(0 20px 40px rgba(0,200,255,.18)); }
+.pc:hover .shoe3 { transform:scale(1.1) rotate(-5deg) translateY(-8px);filter:drop-shadow(0 30px 60px rgba(0,200,255,.4)) drop-shadow(0 0 30px rgba(170,255,0,.18)); }
+.pbadge { position:absolute;top:.8rem;right:.8rem;font-family:'Orbitron',sans-serif;font-size:.58rem;font-weight:700;letter-spacing:.12em;padding:.3rem .8rem;z-index:2;clip-path:polygon(0 0,calc(100% - 5px) 0,100% 5px,100% 100%,5px 100%,0 calc(100% - 5px)); }
+.bn { background:var(--ng);color:#000; }
+.bh { background:var(--fire);color:#fff; }
+.bl { background:var(--np);color:#fff; }
+.bi { background:var(--nb);color:#000; }
+.pc-info { padding:1.2rem 1.5rem 1.6rem; }
+.pc-brand { font-family:'Orbitron',sans-serif;font-size:.58rem;letter-spacing:.3em;text-transform:uppercase;color:var(--nb);margin-bottom:.3rem; }
+.pc-name { font-family:'Orbitron',sans-serif;font-weight:700;font-size:.95rem;letter-spacing:.05em;margin-bottom:1rem;line-height:1.2; }
+.pc-foot { display:flex;justify-content:space-between;align-items:center; }
+.pc-price { font-family:'Orbitron',sans-serif;font-weight:700;font-size:1.05rem;color:var(--ng);text-shadow:0 0 15px rgba(170,255,0,.4); }
+.pc-add { font-family:'Orbitron',sans-serif;font-size:.58rem;font-weight:700;letter-spacing:.12em;background:transparent;color:var(--nb);border:1px solid rgba(0,200,255,.3);padding:.45rem 1rem;cursor:none;clip-path:polygon(0 0,calc(100% - 5px) 0,100% 5px,100% 100%,5px 100%,0 calc(100% - 5px));transition:all .25s; }
+.pc-add:hover { background:rgba(0,200,255,.15);border-color:var(--nb);box-shadow:0 0 15px rgba(0,200,255,.3);color:var(--ng); }
+
+/* PROMO */
+.promo-sec { padding:5rem 3rem;display:grid;grid-template-columns:1fr 1fr;gap:1.5rem; }
+.pm { position:relative;overflow:hidden;cursor:none;aspect-ratio:16/9;clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px));border:1px solid rgba(0,200,255,.12); }
+.pm-bg { position:absolute;inset:0;transition:transform .7s; }
+.pm:hover .pm-bg { transform:scale(1.06); }
+.pm1 .pm-bg { background:linear-gradient(135deg,#020810,#051525 50%,#020810); }
+.pm2 .pm-bg { background:linear-gradient(135deg,#020810,#120508 50%,#020810); }
+.pm-glow { position:absolute;border-radius:50%;filter:blur(50px);pointer-events:none; }
+.pm1 .pm-glow { width:280px;height:280px;background:rgba(0,200,255,.2);top:-60px;right:-60px; }
+.pm2 .pm-glow { width:280px;height:280px;background:rgba(255,68,0,.18);bottom:-60px;left:-60px; }
+.pm-c { position:absolute;inset:0;padding:2.5rem;display:flex;flex-direction:column;justify-content:flex-end; }
+.pm-ey { font-family:'Orbitron',sans-serif;font-size:.58rem;letter-spacing:.4em;text-transform:uppercase;color:var(--nb);margin-bottom:.6rem; }
+.pm-h { font-family:'Orbitron',sans-serif;font-weight:900;font-size:2.2rem;line-height:1;margin-bottom:1.5rem; }
+.pm-l { font-family:'Orbitron',sans-serif;font-size:.62rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--ng);text-decoration:none;display:inline-flex;align-items:center;gap:.5rem;transition:gap .2s; }
+.pm-l::after { content:'→'; }
+.pm-l:hover { gap:1rem; }
+
+/* STATS */
+.stats-sec { display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(0,200,255,.07);border-top:1px solid rgba(0,200,255,.1);border-bottom:1px solid rgba(0,200,255,.1); }
+.sc { background:var(--deep);padding:3.5rem 2rem;text-align:center;position:relative;overflow:hidden; }
+.sc::before { content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:40%;height:1px;background:linear-gradient(to right,transparent,var(--nb),transparent);box-shadow:0 0 10px var(--nb); }
+.sn { font-family:'Orbitron',sans-serif;font-weight:900;font-size:3.5rem;color:var(--ng);text-shadow:0 0 25px rgba(170,255,0,.4);display:block;line-height:1; }
+.sl { font-family:'Rajdhani',sans-serif;font-size:.72rem;font-weight:600;letter-spacing:.25em;text-transform:uppercase;color:rgba(234,244,255,.3);display:block;margin-top:.7rem; }
+
+/* CONTACT */
+.contact-sec { padding:7rem 3rem;position:relative;overflow:hidden; }
+.contact-sec::before { content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 80% at 80% 50%,rgba(0,200,255,.06),transparent 65%),radial-gradient(ellipse 40% 50% at 10% 50%,rgba(170,255,0,.04),transparent 55%); }
+.contact-grid { position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center; }
+.contact-text h2 { font-family:'Orbitron',sans-serif;font-weight:900;font-size:clamp(2.2rem,4.5vw,4.5rem);line-height:.95;margin-bottom:1.5rem; }
+.contact-text h2 span { color:var(--ng);text-shadow:0 0 20px rgba(170,255,0,.3); }
+.contact-text p { font-family:'Rajdhani',sans-serif;font-size:1.05rem;line-height:1.8;opacity:.5;max-width:380px;margin-bottom:2.5rem; }
+.owner-card { background:linear-gradient(145deg,rgba(0,200,255,.07),rgba(170,255,0,.03));border:1px solid rgba(0,200,255,.2);padding:2.5rem;clip-path:polygon(0 0,calc(100% - 20px) 0,100% 20px,100% 100%,20px 100%,0 calc(100% - 20px));position:relative;box-shadow:0 0 40px rgba(0,200,255,.05),inset 0 0 40px rgba(0,200,255,.03); }
+.owner-card::before { content:'';position:absolute;inset:0;background:repeating-linear-gradient(-45deg,transparent,transparent 20px,rgba(0,200,255,.012) 20px,rgba(0,200,255,.012) 21px); }
+.ow-badge { font-family:'Orbitron',sans-serif;font-size:.58rem;letter-spacing:.4em;text-transform:uppercase;color:var(--nb);margin-bottom:1.5rem;display:flex;align-items:center;gap:.5rem;position:relative; }
+.ow-dot { width:6px;height:6px;border-radius:50%;background:var(--nb);box-shadow:0 0 8px var(--nb);animation:blink 1.5s ease-in-out infinite; }
+@keyframes blink { 0%,100%{opacity:1}50%{opacity:.2} }
+.ow-name { font-family:'Orbitron',sans-serif;font-weight:900;font-size:1.6rem;color:var(--white);margin-bottom:.4rem;position:relative;text-shadow:0 0 20px rgba(234,244,255,.12); }
+.ow-title { font-family:'Rajdhani',sans-serif;font-size:.85rem;letter-spacing:.22em;text-transform:uppercase;color:var(--ng);margin-bottom:2rem;position:relative; }
+.ci-list { display:flex;flex-direction:column;gap:1rem;position:relative; }
+.ci { display:flex;align-items:center;gap:1rem;padding:1rem 1.2rem;background:rgba(0,200,255,.04);border:1px solid rgba(0,200,255,.1);transition:border-color .3s,background .3s;clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px)); }
+.ci:hover { border-color:rgba(0,200,255,.35);background:rgba(0,200,255,.09); }
+.ci-icon { width:36px;height:36px;border-radius:50%;background:rgba(0,200,255,.1);border:1px solid rgba(0,200,255,.22);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:14px; }
+.ci-lbl { font-family:'Orbitron',sans-serif;font-size:.52rem;letter-spacing:.25em;text-transform:uppercase;color:rgba(0,200,255,.45);display:block;margin-bottom:.2rem; }
+.ci-val { font-family:'Rajdhani',sans-serif;font-size:.92rem;font-weight:600;color:var(--white);letter-spacing:.03em;text-decoration:none; }
+
+/* FOOTER */
+footer { padding:5rem 3rem 2.5rem;border-top:1px solid rgba(0,200,255,.1);background:rgba(0,0,0,.3); }
+.ft { display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:4rem; }
+.fb { font-family:'Orbitron',sans-serif;font-weight:900;font-size:3rem;color:transparent;-webkit-text-stroke:1.5px var(--nb);display:block;margin-bottom:1rem;text-shadow:0 0 40px rgba(0,200,255,.25);letter-spacing:.15em; }
+.fd { font-family:'Rajdhani',sans-serif;font-size:.92rem;line-height:1.8;opacity:.38;max-width:280px; }
+.fch { font-family:'Orbitron',sans-serif;font-size:.62rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--ng);margin-bottom:1.5rem; }
+.fl { list-style:none;display:flex;flex-direction:column;gap:.8rem; }
+.fl a { font-family:'Rajdhani',sans-serif;font-size:.92rem;opacity:.38;text-decoration:none;color:var(--white);letter-spacing:.05em;transition:opacity .2s,color .2s; }
+.fl a:hover { opacity:1;color:var(--nb); }
+.fb-bot { border-top:1px solid rgba(0,200,255,.08);padding-top:2rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem; }
+.fc { font-family:'Orbitron',sans-serif;font-size:.58rem;opacity:.22;letter-spacing:.12em; }
+
+/* REVEAL */
+.reveal { opacity:0;transform:translateY(35px);transition:opacity .7s,transform .7s; }
+.reveal.on { opacity:1;transform:none; }
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  nav{padding:1rem 1.5rem;}
+  .n-links{display:none;}
+  .hero,.brands-sec,.prod-sec,.contact-sec{padding:5rem 1.5rem 4rem;}
+  .h-content{max-width:100%;}
+  .h-shoe{display:none;}
+  .brands-grid{grid-template-columns:repeat(2,1fr);}
+  .promo-sec{grid-template-columns:1fr;padding:4rem 1.5rem;}
+  .stats-sec{grid-template-columns:repeat(2,1fr);}
+  .contact-grid{grid-template-columns:1fr;gap:2rem;}
+  .ft{grid-template-columns:1fr 1fr;gap:2rem;}
+  footer{padding:4rem 1.5rem 2rem;}
+}
+</style>
+</head>
+<body>
+
+<div id="cur"></div>
+<div id="cur-ring"></div>
+
+<!-- ═══ INTRO ═══ -->
+<div id="intro">
+  <div class="i-ring"></div><div class="i-ring"></div><div class="i-ring"></div>
+  <div class="i-sweep"></div>
+  <div class="i-floor"></div>
+  <div class="i-glow"></div>
+  <div class="i-shoe">
+    <svg viewBox="0 0 560 300" width="420" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="280" cy="287" rx="222" ry="13" fill="rgba(0,200,255,.12)"/>
+      <ellipse cx="280" cy="285" rx="160" ry="8" fill="rgba(170,255,0,.08)"/>
+      <rect x="55" y="248" width="450" height="36" rx="16" fill="#0d1a24"/>
+      <rect x="80" y="256" width="108" height="20" rx="10" fill="rgba(0,200,255,.1)"/>
+      <ellipse cx="134" cy="266" rx="28" ry="7" fill="rgba(0,200,255,.55)">
+        <animate attributeName="opacity" values=".5;1;.5" dur="1.5s" repeatCount="indefinite"/>
+      </ellipse>
+      <rect x="55" y="248" width="450" height="10" rx="5" fill="url(#ig1)"/>
+      <path d="M80 248 Q68 210 90 165 Q115 118 165 100 L310 90 Q400 86 440 108 L478 130 Q502 155 502 198 L502 248Z" fill="#07121c"/>
+      <path d="M80 248 Q55 220 55 188 Q55 155 90 145 Q115 125 165 112 L180 110 Q138 138 126 175 Q106 210 115 248Z" fill="#0a1825"/>
+      <path d="M250 91 Q280 175 285 248 L305 248 Q300 175 270 91Z" fill="#00c8ff" opacity=".75"/>
+      <path d="M300 89 Q335 173 342 248 L360 248 Q353 173 318 89Z" fill="#00c8ff" opacity=".42"/>
+      <path d="M348 90 Q380 172 388 248 L404 248 Q396 172 362 90Z" fill="#aaff00" opacity=".28"/>
+      <path d="M395 92 Q445 86 480 115 L502 140 L502 185 L468 185 Q430 165 402 143 Q375 125 368 105Z" fill="#0d1f2e"/>
+      <path d="M180 100 L305 90 L298 188 L174 188Z" fill="#0a1825"/>
+      <line x1="188" y1="118" x2="292" y2="110" stroke="#00c8ff" stroke-width="4" stroke-linecap="round" opacity=".85"><animate attributeName="opacity" values=".85;1;.85" dur="2s" repeatCount="indefinite"/></line>
+      <line x1="191" y1="134" x2="293" y2="127" stroke="#aaff00" stroke-width="3.5" stroke-linecap="round" opacity=".7"/>
+      <line x1="193" y1="150" x2="294" y2="144" stroke="#00c8ff" stroke-width="4" stroke-linecap="round" opacity=".85"/>
+      <line x1="194" y1="166" x2="294" y2="161" stroke="#aaff00" stroke-width="3.5" stroke-linecap="round" opacity=".7"/>
+      <line x1="194" y1="182" x2="294" y2="178" stroke="#00c8ff" stroke-width="4" stroke-linecap="round" opacity=".85"/>
+      <rect x="485" y="165" width="18" height="50" rx="4" fill="#aaff00"><animate attributeName="opacity" values="1;.6;1" dur="2s" repeatCount="indefinite"/></rect>
+      <text x="390" y="228" font-family="Orbitron,sans-serif" font-size="14" fill="#00c8ff" opacity=".5" letter-spacing="4">CRACK</text>
+      <defs>
+        <linearGradient id="ig1" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="rgba(0,200,255,0)"/>
+          <stop offset="35%" stop-color="#00c8ff"/>
+          <stop offset="65%" stop-color="#aaff00"/>
+          <stop offset="100%" stop-color="rgba(170,255,0,0)"/>
+          <animate attributeName="x1" values="0%;-100%;0%" dur="3s" repeatCount="indefinite"/>
+          <animate attributeName="x2" values="100%;0%;100%" dur="3s" repeatCount="indefinite"/>
+        </linearGradient>
+      </defs>
+    </svg>
+  </div>
+  <div class="i-brand">CRACK SHOES</div>
+  <div class="i-sub">Step Into Style</div>
+  <div class="i-tagline">Owner: Snehal Bhattacharjee &nbsp;·&nbsp; +91 87802 25190</div>
+  <div class="i-bar-w"><div class="i-bar"></div></div>
+</div>
+
+<!-- ═══ NAV ═══ -->
+<nav id="nav">
+  <a href="#" class="n-logo">CR<span>A</span>CK</a>
+  <ul class="n-links">
+    <li><a href="#brands">Brands</a></li>
+    <li><a href="#products">Shop</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#footer">About</a></li>
+  </ul>
+  <button class="n-cart"><span id="cttxt">Cart (0)</span></button>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero" id="hero">
+  <div class="h-bg"></div><div class="h-grid"></div>
+  <div class="arc arc1"></div><div class="arc arc2"></div>
+  <div class="h-floor"></div>
+  <div class="h-content">
+    <p class="h-eyebrow">Season Drop 2025 — Collection 003</p>
+    <h1 class="h-title">
+      <span class="t1">CRACK</span>
+      <span class="t2">SHOES</span>
+      <span class="t3">STEP IN</span>
+    </h1>
+    <p class="h-sub">Where style meets performance. The freshest kicks from Nike, Adidas, Puma, Jordan &amp; more — all under one roof.</p>
+    <div class="h-ctas">
+      <a href="#products" class="btn-glow">Shop Now</a>
+      <a href="#brands" class="btn-out">Explore Brands</a>
+    </div>
+  </div>
+  <!-- Hero shoe SVG -->
+  <div class="h-shoe">
+    <div class="h-shoe-inner">
+      <svg viewBox="0 0 700 380" width="100%" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="350" cy="362" rx="280" ry="16" fill="rgba(0,200,255,.12)"/>
+        <ellipse cx="350" cy="360" rx="200" ry="10" fill="rgba(170,255,0,.08)"/>
+        <rect x="68" y="308" width="564" height="44" rx="20" fill="#060f18"/>
+        <rect x="95" y="318" width="124" height="24" rx="12" fill="rgba(0,200,255,.09)"/>
+        <ellipse cx="157" cy="330" rx="34" ry="9" fill="rgba(0,200,255,.5)"><animate attributeName="opacity" values=".5;1;.5" dur="2s" repeatCount="indefinite"/></ellipse>
+        <rect x="68" y="308" width="564" height="12" rx="6" fill="url(#hg1)"/>
+        <path d="M95 308 Q80 262 108 205 Q138 143 195 122 L385 108 Q495 104 545 133 L592 160 L628 196 L628 308Z" fill="#060e18"/>
+        <path d="M95 308 Q68 275 68 235 Q68 192 108 178 Q138 156 195 138 L215 135 Q170 166 158 212 Q135 258 145 308Z" fill="#0c1928"/>
+        <path d="M308 110 Q345 214 350 308 L374 308 Q369 214 330 110Z" fill="#00c8ff" opacity=".8"/>
+        <path d="M372 107 Q415 212 422 308 L444 308 Q437 212 395 107Z" fill="#00c8ff" opacity=".45"/>
+        <path d="M432 108 Q473 212 481 308 L500 308 Q492 212 452 108Z" fill="#aaff00" opacity=".3"/>
+        <path d="M490 112 Q556 105 600 140 L628 168 L628 232 L590 232 Q545 206 510 178 Q476 154 462 130Z" fill="#0c1a28"/>
+        <path d="M215 122 L385 108 L375 235 L208 235Z" fill="#0a1825"/>
+        <line x1="226" y1="148" x2="367" y2="138" stroke="#00c8ff" stroke-width="5" stroke-linecap="round" opacity=".85"><animate attributeName="opacity" values=".85;1;.85" dur="2s" repeatCount="indefinite"/></line>
+        <line x1="230" y1="168" x2="368" y2="159" stroke="#aaff00" stroke-width="4.5" stroke-linecap="round" opacity=".7"/>
+        <line x1="232" y1="188" x2="369" y2="180" stroke="#00c8ff" stroke-width="5" stroke-linecap="round" opacity=".85"/>
+        <line x1="233" y1="208" x2="370" y2="201" stroke="#aaff00" stroke-width="4.5" stroke-linecap="round" opacity=".7"/>
+        <line x1="234" y1="228" x2="370" y2="223" stroke="#00c8ff" stroke-width="5" stroke-linecap="round" opacity=".85"/>
+        <text x="490" y="286" font-family="Orbitron,sans-serif" font-size="18" fill="#00c8ff" opacity=".45" letter-spacing="5">CRACK</text>
+        <rect x="614" y="200" width="22" height="64" rx="5" fill="#aaff00"><animate attributeName="opacity" values="1;.6;1" dur="1.8s" repeatCount="indefinite"/></rect>
+        <defs>
+          <linearGradient id="hg1" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="rgba(0,200,255,0)"/>
+            <stop offset="35%" stop-color="#00c8ff"/>
+            <stop offset="65%" stop-color="#aaff00"/>
+            <stop offset="100%" stop-color="rgba(170,255,0,0)"/>
+            <animate attributeName="x1" values="0%;-100%;0%" dur="3s" repeatCount="indefinite"/>
+            <animate attributeName="x2" values="100%;0%;100%" dur="3s" repeatCount="indefinite"/>
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+  </div>
+  <div class="ticker-bar">
+    <div class="ticker-inner">
+      <span>NIKE<span class="ts">✦</span></span><span>ADIDAS<span class="ts">✦</span></span><span>PUMA<span class="ts">✦</span></span><span>JORDAN<span class="ts">✦</span></span><span>NEW BALANCE<span class="ts">✦</span></span><span>REEBOK<span class="ts">✦</span></span><span>VANS<span class="ts">✦</span></span><span>CONVERSE<span class="ts">✦</span></span><span>ASICS<span class="ts">✦</span></span><span>UNDER ARMOUR<span class="ts">✦</span></span>
+      <span>NIKE<span class="ts">✦</span></span><span>ADIDAS<span class="ts">✦</span></span><span>PUMA<span class="ts">✦</span></span><span>JORDAN<span class="ts">✦</span></span><span>NEW BALANCE<span class="ts">✦</span></span><span>REEBOK<span class="ts">✦</span></span><span>VANS<span class="ts">✦</span></span><span>CONVERSE<span class="ts">✦</span></span><span>ASICS<span class="ts">✦</span></span><span>UNDER ARMOUR<span class="ts">✦</span></span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ BRANDS ═══ -->
+<section class="brands-sec" id="brands">
+  <p class="sec-lbl reveal">Exclusive Selection</p>
+  <h2 class="sec-t reveal">BRAND<br><em>UNIVERSE</em></h2>
+  <div class="brands-grid">
+    <div class="br-card reveal d1"><svg class="br-icon" viewBox="0 0 80 30" fill="white"><path d="M6.9 28.5L71.7 5.2c2.7-1 4.1-1.1 4.3-.6.3.6-.9 2.3-3.5 5.1L54 30h-6.4l15.3-15.9c.8-.9 1.2-1.5 1-1.9-.2-.4-.9-.3-2 .1L7.2 32.4z"/></svg><div class="br-name">NIKE</div><div class="br-tag">Just Do It</div></div>
+    <div class="br-card reveal d2"><svg class="br-icon" viewBox="0 0 80 60" fill="white"><polygon points="40,4 4,56 76,56"/><polygon points="40,20 16,56 64,56" fill="#050d15"/></svg><div class="br-name">ADIDAS</div><div class="br-tag">Impossible is Nothing</div></div>
+    <div class="br-card reveal d3"><svg class="br-icon" viewBox="0 0 80 60" fill="white"><circle cx="40" cy="24" r="14" fill="none" stroke="white" stroke-width="3.5"/><path d="M26 40 Q40 58 54 40 Q40 50 26 40Z"/></svg><div class="br-name">PUMA</div><div class="br-tag">Forever Faster</div></div>
+    <div class="br-card reveal d4"><svg class="br-icon" viewBox="0 0 80 60" fill="white"><text x="16" y="46" font-family="serif" font-size="42" font-weight="bold">N</text></svg><div class="br-name">NEW BALANCE</div><div class="br-tag">Fearlessly Independent</div></div>
+    <div class="br-card reveal d1"><svg class="br-icon" viewBox="0 0 80 80" fill="white"><ellipse cx="40" cy="56" rx="26" ry="10" opacity=".25"/><path d="M40 8C24 24 14 36 20 52C26 64 40 67 40 67C40 67 54 64 60 52C66 36 56 24 40 8Z"/><circle cx="40" cy="42" r="4" fill="#050d15"/><line x1="18" y1="42" x2="62" y2="42" stroke="#050d15" stroke-width="2"/><line x1="40" y1="18" x2="40" y2="66" stroke="#050d15" stroke-width="2"/></svg><div class="br-name">JORDAN</div><div class="br-tag">Be Like Mike</div></div>
+    <div class="br-card reveal d2"><svg class="br-icon" viewBox="0 0 80 50" fill="white"><rect x="5" y="8" width="48" height="10" rx="2"/><rect x="5" y="22" width="64" height="10" rx="2"/><rect x="5" y="36" width="38" height="10" rx="2"/></svg><div class="br-name">REEBOK</div><div class="br-tag">Be More Human</div></div>
+    <div class="br-card reveal d3"><svg class="br-icon" viewBox="0 0 80 50" fill="white"><polygon points="5,8 40,46 75,8 64,8 40,38 16,8"/></svg><div class="br-name">VANS</div><div class="br-tag">Off The Wall</div></div>
+    <div class="br-card reveal d4"><svg class="br-icon" viewBox="0 0 80 80" fill="white"><circle cx="40" cy="40" r="34" fill="none" stroke="white" stroke-width="3"/><circle cx="40" cy="40" r="12"/><path d="M40 6L40 74M6 40L74 40" stroke="white" stroke-width="1.5" opacity=".3"/></svg><div class="br-name">CONVERSE</div><div class="br-tag">Original Since 1908</div></div>
+  </div>
+</section>
+
+<!-- ═══ MARQUEE ═══ -->
+<div class="marq-sec">
+  <div class="marq-row"><span class="mw">CRACK SHOES</span><span class="mw hi">STEP IN</span><span class="mw">FRESH KICKS</span><span class="mw hi">DROP 003</span><span class="mw">STREET STYLE</span><span class="mw hi">BENGALURU</span><span class="mw">CRACK SHOES</span><span class="mw hi">STEP IN</span><span class="mw">FRESH KICKS</span><span class="mw hi">DROP 003</span><span class="mw">STREET STYLE</span><span class="mw hi">BENGALURU</span></div>
+  <div class="marq-row"><span class="mw hi">EXCLUSIVE</span><span class="mw">SNEAKER CULTURE</span><span class="mw hi">NEW GEN</span><span class="mw">SOLE MATES</span><span class="mw hi">LIMITED</span><span class="mw">HEAT ONLY</span><span class="mw hi">EXCLUSIVE</span><span class="mw">SNEAKER CULTURE</span><span class="mw hi">NEW GEN</span><span class="mw">SOLE MATES</span><span class="mw hi">LIMITED</span><span class="mw">HEAT ONLY</span></div>
+</div>
+
+<!-- ═══ PRODUCTS ═══ -->
+<section class="prod-sec" id="products">
+  <div class="prod-head">
+    <div><p class="sec-lbl reveal">Handpicked · Heat only</p><h2 class="sec-t reveal">LATEST<br><em>DROPS</em></h2></div>
+    <div class="f-tabs reveal">
+      <button class="ftab active" onclick="filt(this,'all')">All</button>
+      <button class="ftab" onclick="filt(this,'running')">Running</button>
+      <button class="ftab" onclick="filt(this,'lifestyle')">Lifestyle</button>
+      <button class="ftab" onclick="filt(this,'limited')">Limited</button>
+    </div>
+  </div>
+  <div class="prod-grid" id="pg">
+
+    <!-- Card 1 -->
+    <div class="pc reveal d1" data-cat="lifestyle">
+      <div class="pc-img">
+        <svg class="shoe3" viewBox="0 0 300 165" fill="none"><ellipse cx="150" cy="158" rx="128" ry="7" fill="rgba(255,68,0,.12)"/><rect x="28" y="136" width="244" height="26" rx="13" fill="#0a1018"/><rect x="28" y="136" width="244" height="9" rx="4" fill="#ff4400"/><path d="M38 136 Q32 110 50 86 Q68 60 95 48 L158 42 Q210 40 232 58 L258 76 Q272 94 272 116 L272 136Z" fill="#070f18"/><path d="M38 136 Q22 122 24 100 Q26 78 50 68 Q68 54 95 48 L112 48 Q84 68 76 98 Q62 122 66 136Z" fill="#0c1825"/><path d="M125 43 Q150 101 154 136 L172 136 Q168 101 142 43Z" fill="#ff4400" opacity=".75"/><path d="M152 41 Q180 99 187 136 L203 136 Q196 99 168 41Z" fill="#ff4400" opacity=".42"/><path d="M185 42 Q210 99 218 136 L230 136 Q222 99 198 42Z" fill="#aaff00" opacity=".28"/><path d="M112 48 L158 42 L154 109 L108 109Z" fill="#0a1422"/><line x1="116" y1="62" x2="151" y2="58" stroke="#ff4400" stroke-width="2.5" stroke-linecap="round"/><line x1="118" y1="74" x2="152" y2="71" stroke="white" stroke-width="2" stroke-linecap="round" opacity=".4"/><line x1="119" y1="86" x2="152" y2="84" stroke="#ff4400" stroke-width="2.5" stroke-linecap="round"/><line x1="119" y1="98" x2="152" y2="97" stroke="white" stroke-width="2" stroke-linecap="round" opacity=".4"/><rect x="258" y="94" width="14" height="28" rx="3" fill="#aaff00"/></svg>
+        <div class="pbadge bh">HOT</div>
+      </div>
+      <div class="pc-info">
+        <div class="pc-brand">Nike</div>
+        <div class="pc-name">Air Max Pulse</div>
+        <div class="pc-foot"><span class="pc-price">₹12,499</span><button class="pc-add" onclick="addC(this)">Add +</button></div>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="pc reveal d2" data-cat="running">
+      <div class="pc-img">
+        <svg class="shoe3" viewBox="0 0 300 165" fill="none"><ellipse cx="150" cy="158" rx="128" ry="7" fill="rgba(0,200,255,.12)"/><rect x="28" y="136" width="244" height="26" rx="13" fill="#0a1825"/><rect x="28" y="136" width="244" height="9" rx="4" fill="#00c8ff"/><path d="M38 136 Q32 110 50 86 Q68 60 95 48 L158 42 Q210 40 232 58 L258 76 Q272 94 272 116 L272 136Z" fill="#060f1a"/><path d="M38 136 Q22 122 24 100 Q26 78 50 68 Q68 54 95 48 L112 48 Q84 68 76 98 Q62 122 66 136Z" fill="#0a1628"/><path d="M125 43 Q150 101 154 136 L172 136 Q168 101 142 43Z" fill="#00c8ff" opacity=".75"/><path d="M152 41 Q180 99 187 136 L203 136 Q196 99 168 41Z" fill="#00c8ff" opacity=".42"/><path d="M185 42 Q210 99 218 136 L230 136 Q222 99 198 42Z" fill="#aaff00" opacity=".28"/><path d="M112 48 L158 42 L154 109 L108 109Z" fill="#091422"/><line x1="116" y1="62" x2="151" y2="58" stroke="#00c8ff" stroke-width="2.5" stroke-linecap="round"/><line x1="118" y1="74" x2="152" y2="71" stroke="white" stroke-width="2" stroke-linecap="round" opacity=".4"/><line x1="119" y1="86" x2="152" y2="84" stroke="#00c8ff" stroke-width="2.5" stroke-linecap="round"/><rect x="258" y="94" width="14" height="28" rx="3" fill="#00c8ff"/></svg>
+        <div class="pbadge bn">NEW</div>
+      </div>
+      <div class="pc-info">
+        <div class="pc-brand">Adidas</div>
+        <div class="pc-name">Ultraboost 24</div>
+        <div class="pc-foot"><span class="pc-price" style="color:var(--nb);text-shadow:0 0 12px rgba(0,200,255,.4)">₹15,999</span><button class="pc-add" onclick="addC(this)">Add +</button></div>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="pc reveal d3" data-cat="limited">
+      <div class="pc-img">
+        <svg class="shoe3" viewBox="0 0 300 165" fill="none"><ellipse cx="150" cy="158" rx="128" ry="7" fill="rgba(159,0,255,.15)"/><rect x="28" y="136" width="244" height="26" rx="13" fill="#0d0a18"/><rect x="28" y="136" width="244" height="9" rx="4" fill="#9f00ff"/><path d="M38 136 Q32 110 50 86 Q68 60 95 48 L158 42 Q210 40 232 58 L258 76 Q272 94 272 116 L272 136Z" fill="#080612"/><path d="M38 136 Q22 122 24 100 Q26 78 50 68 Q68 54 95 48 L112 48 Q84 68 76 98 Q62 122 66 136Z" fill="#0d0a1e"/><path d="M125 43 Q150 101 154 136 L172 136 Q168 101 142 43Z" fill="#9f00ff" opacity=".75"/><path d="M152 41 Q180 99 187 136 L203 136 Q196 99 168 41Z" fill="#9f00ff" opacity=".42"/><path d="M185 42 Q210 99 218 136 L230 136 Q222 99 198 42Z" fill="#00c8ff" opacity=".25"/><path d="M112 48 L158 42 L154 109 L108 109Z" fill="#0a0818"/><line x1="116" y1="62" x2="151" y2="58" stroke="#9f00ff" stroke-width="2.5" stroke-linecap="round"/><line x1="118" y1="74" x2="152" y2="71" stroke="white" stroke-width="2" stroke-linecap="round" opacity=".4"/><line x1="119" y1="86" x2="152" y2="84" stroke="#9f00ff" stroke-width="2.5" stroke-linecap="round"/><rect x="258" y="94" width="14" height="28" rx="3" fill="#9f00ff"/></svg>
+        <div class="pbadge bl">LIMITED</div>
+      </div>
+      <div class="pc-info">
+        <div class="pc-brand">Jordan</div>
+        <div class="pc-name">Air Jordan 1 Retro HI</div>
+        <div class="pc-foot"><span class="pc-price" style="color:var(--np);text-shadow:0 0 12px rgba(159,0,255,.4)">₹22,000</span><button class="pc-add" onclick="addC(this)">Add +</button></div>
+      </div>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="pc reveal d4" data-cat="running">
+      <div class="pc-img">
+        <svg class="shoe3" viewBox="0 0 300 165" fill="none"><ellipse cx="150" cy="158" rx="128" ry="7" fill="rgba(170,255,0,.1)"/><rect x="28" y="136" width="244" height="26" rx="13" fill="#111608"/><rect x="28" y="136" width="244" height="9" rx="4" fill="#aaff00"/><path d="M38 136 Q32 110 50 86 Q68 60 95 48 L158 42 Q210 40 232 58 L258 76 Q272 94 272 116 L272 136Z" fill="#0c1208"/><path d="M38 136 Q22 122 24 100 Q26 78 50 68 Q68 54 95 48 L112 48 Q84 68 76 98 Q62 122 66 136Z" fill="#111808"/><path d="M125 43 Q150 101 154 136 L172 136 Q168 101 142 43Z" fill="#aaff00" opacity=".65"/><path d="M152 41 Q180 99 187 136 L203 136 Q196 99 168 41Z" fill="#aaff00" opacity=".38"/><path d="M185 42 Q210 99 218 136 L230 136 Q222 99 198 42Z" fill="#00c8ff" opacity=".25"/><path d="M112 48 L158 42 L154 109 L108 109Z" fill="#0c1208"/><line x1="116" y1="62" x2="151" y2="58" stroke="#aaff00" stroke-width="2.5" stroke-linecap="round"/><line x1="118" y1="74" x2="152" y2="71" stroke="white" stroke-width="2" stroke-linecap="round" opacity=".4"/><line x1="119" y1="86" x2="152" y2="84" stroke="#aaff00" stroke-width="2.5" stroke-linecap="round"/><rect x="258" y="94" width="14" height="28" rx="3" fill="#aaff00"/></svg>
+        <div class="pbadge bn">NEW</div>
+      </div>
+      <div class="pc-info">
+        <div class="pc-brand">New Balance</div>
+        <div class="pc-name">Fresh Foam X 1080</div>
+        <div class="pc-foot"><span class="pc-price" style="color:#aaff00">₹13,499</span><button class="pc-add" onclick="addC(this)">Add +</button></div>
+      </div>
+    </div>
+
+    <!-- Card 5 -->
+    <div class="pc reveal d2" data-cat="lifestyle">
+      <div class="pc-img">
+        <svg class="shoe3" viewBox="0 0 300 165" fill="none"><ellipse cx="150" cy="158" rx="128" ry="7" fill="rgba(255,255,255,.06)"/><rect x="28" y="136" width="244" height="26" rx="13" fill="#1a1a1a"/><rect x="28" y="136" width="244" height="9" rx="4" fill="#bbb"/><path d="M38 136 Q32 110 50 86 Q68 60 95 48 L158 42 Q210 40 232 58 L258 76 Q272 94 272 116 L272 136Z" fill="#e5e5e5"/><path d="M38 136 Q22 122 24 100 Q26 78 50 68 Q68 54 95 48 L112 48 Q84 68 76 98 Q62 122 66 136Z" fill="#d8d8d8"/><path d="M125 43 Q150 101 154 136 L172 136 Q168 101 142 43Z" fill="#222" opacity=".7"/><path d="M152 41 Q180 99 187 136 L203 136 Q196 99 168 41Z" fill="#222" opacity=".38"/><path d="M112 48 L158 42 L154 109 L108 109Z" fill="#ccc"/><line x1="116" y1="62" x2="151" y2="58" stroke="#222" stroke-width="2.5" stroke-linecap="round"/><line x1="118" y1="74" x2="152" y2="71" stroke="#666" stroke-width="2" stroke-linecap="round"/><line x1="119" y1="86" x2="152" y2="84" stroke="#222" stroke-width="2.5" stroke-linecap="round"/><rect x="258" y="94" width="14" height="28" rx="3" fill="#111"/></svg>
+        <div class="pbadge" style="background:rgba(255,255,255,.15);color:#fff;backdrop-filter:blur(4px);font-family:'Orbitron',sans-serif;font-size:.58rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:.3rem .8rem;position:absolute;top:.8rem;right:.8rem;z-index:2;clip-path:polygon(0 0,calc(100% - 5px) 0,100% 5px,100% 100%,5px 100%,0 calc(100% - 5px))">CLASSIC</div>
+      </div>
+      <div class="pc-info">
+        <div class="pc-brand">Vans</div>
+        <div class="pc-name">Old Skool Pro</div>
+        <div class="pc-foot"><span class="pc-price">₹6,999</span><button class="pc-add" onclick="addC(this)">Add +</button></div>
+      </div>
+    </div>
+
+    <!-- Card 6 -->
+    <div class="pc reveal d3" data-cat="limited">
+      <div class="pc-img">
+        <svg class="shoe3" viewBox="0 0 300 165" fill="none"><ellipse cx="150" cy="158" rx="128" ry="7" fill="rgba(255,68,0,.12)"/><rect x="28" y="136" width="244" height="26" rx="13" fill="#120604"/><rect x="28" y="136" width="244" height="9" rx="4" fill="#ff4400"/><path d="M38 136 Q32 110 50 86 Q68 60 95 48 L158 42 Q210 40 232 58 L258 76 Q272 94 272 116 L272 136Z" fill="#0e0502"/><path d="M38 136 Q22 122 24 100 Q26 78 50 68 Q68 54 95 48 L112 48 Q84 68 76 98 Q62 122 66 136Z" fill="#150802"/><path d="M125 43 Q150 101 154 136 L172 136 Q168 101 142 43Z" fill="#ff4400" opacity=".65"/><path d="M152 41 Q180 99 187 136 L203 136 Q196 99 168 41Z" fill="#ff4400" opacity=".38"/><path d="M185 42 Q210 99 218 136 L230 136 Q222 99 198 42Z" fill="#aaff00" opacity=".2"/><path d="M112 48 L158 42 L154 109 L108 109Z" fill="#0e0402"/><line x1="116" y1="62" x2="151" y2="58" stroke="#ff4400" stroke-width="2.5" stroke-linecap="round"/><line x1="118" y1="74" x2="152" y2="71" stroke="white" stroke-width="2" stroke-linecap="round" opacity=".3"/><line x1="119" y1="86" x2="152" y2="84" stroke="#ff4400" stroke-width="2.5" stroke-linecap="round"/><rect x="258" y="94" width="14" height="28" rx="3" fill="#ff4400"/></svg>
+        <div class="pbadge bh">DROP</div>
+      </div>
+      <div class="pc-info">
+        <div class="pc-brand">Puma</div>
+        <div class="pc-name">Nitro Elite 2</div>
+        <div class="pc-foot"><span class="pc-price" style="color:var(--fire);text-shadow:0 0 12px rgba(255,68,0,.4)">₹9,499</span><button class="pc-add" onclick="addC(this)">Add +</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PROMO ═══ -->
+<section class="promo-sec">
+  <div class="pm pm1 reveal"><div class="pm-bg"></div><div class="pm-glow"></div><div class="pm-c"><p class="pm-ey">Exclusive Access</p><h3 class="pm-h">COLLAB<br>DROPS</h3><a href="#" class="pm-l">Explore Now</a></div></div>
+  <div class="pm pm2 reveal d2"><div class="pm-bg"></div><div class="pm-glow"></div><div class="pm-c"><p class="pm-ey">Season Special</p><h3 class="pm-h">SALE UP<br>TO 40%</h3><a href="#" class="pm-l">Shop Sale</a></div></div>
+</section>
+
+<!-- ═══ STATS ═══ -->
+<div class="stats-sec">
+  <div class="sc reveal"><span class="sn" id="s1">0</span><span class="sl">Brands Available</span></div>
+  <div class="sc reveal d1"><span class="sn" id="s2">0</span><span class="sl">Models In Stock</span></div>
+  <div class="sc reveal d2"><span class="sn" id="s3">0</span><span class="sl">Happy Customers</span></div>
+  <div class="sc reveal d3"><span class="sn" id="s4">0</span><span class="sl">Cities Delivered</span></div>
+</div>
+
+<!-- ═══ CONTACT ═══ -->
+<section class="contact-sec" id="contact">
+  <div class="contact-grid">
+    <div class="contact-text reveal">
+      <p class="sec-lbl">Get In Touch</p>
+      <h2>REACH<br><span>US OUT</span></h2>
+      <p>Got questions about a drop, need size advice, or want to place a bulk order? We're just a call or message away.</p>
+      <a href="tel:8780225190" class="btn-glow">Call Now</a>
+    </div>
+    <div class="owner-card reveal d2">
+      <div class="ow-badge"><div class="ow-dot"></div>Store Owner</div>
+      <div class="ow-name">SNEHAL BHATTACHARJEE</div>
+      <div class="ow-title">Founder · CRACK SHOES</div>
+      <div class="ci-list">
+        <div class="ci">
+          <div class="ci-icon">📞</div>
+          <div><span class="ci-lbl">Phone / WhatsApp</span><a href="tel:8780225190" class="ci-val">+91 87802 25190</a></div>
+        </div>
+        <div class="ci">
+          <div class="ci-icon">✉️</div>
+          <div><span class="ci-lbl">Email</span><a href="mailto:snehalbhattacharjee1803@gmail.com" class="ci-val" style="font-size:.82rem">snehalbhattacharjee1803@gmail.com</a></div>
+        </div>
+        <div class="ci">
+          <div class="ci-icon">🏪</div>
+          <div><span class="ci-lbl">Company</span><span class="ci-val">CRACK SHOES</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer id="footer">
+  <div class="ft">
+    <div><span class="fb">CRACK</span><p class="fd">The new-gen shoe store where every step is a statement. Fresh drops. Bold kicks. Real culture.</p></div>
+    <div><div class="fch">Shop</div><ul class="fl"><li><a href="#">New Arrivals</a></li><li><a href="#">Running</a></li><li><a href="#">Lifestyle</a></li><li><a href="#">Limited Edition</a></li><li><a href="#">Sale</a></li></ul></div>
+    <div><div class="fch">Brands</div><ul class="fl"><li><a href="#">Nike</a></li><li><a href="#">Adidas</a></li><li><a href="#">Puma</a></li><li><a href="#">Jordan</a></li><li><a href="#">New Balance</a></li></ul></div>
+    <div><div class="fch">Contact</div><ul class="fl"><li><a href="tel:8780225190">+91 87802 25190</a></li><li><a href="mailto:snehalbhattacharjee1803@gmail.com">Email Us</a></li><li><a href="#">Track Order</a></li><li><a href="#">Size Guide</a></li><li><a href="#">Returns</a></li></ul></div>
+  </div>
+  <div class="fb-bot">
+    <p class="fc">© 2025 CRACK SHOES · Owner: Snehal Bhattacharjee · +91 87802 25190 · All Rights Reserved</p>
+    <p class="fc">Step Into Style ✦</p>
+  </div>
+</footer>
+
+<script>
+// Cursor
+const cur=document.getElementById('cur'),ring=document.getElementById('cur-ring');
+let mx=0,my=0;
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX;my=e.clientY;
+  cur.style.left=(mx-6)+'px';cur.style.top=(my-6)+'px';
+  setTimeout(()=>{ring.style.left=(mx-18)+'px';ring.style.top=(my-18)+'px';},70);
+});
+document.querySelectorAll('a,button').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.style.transform='scale(2.5)';ring.style.transform='scale(.4)';});
+  el.addEventListener('mouseleave',()=>{cur.style.transform='';ring.style.transform='';});
+});
+
+// Intro
+window.addEventListener('load',()=>{
+  const intro=document.getElementById('intro');
+  setTimeout(()=>{intro.classList.add('exit');setTimeout(()=>intro.style.display='none',900);},3600);
+});
+
+// Reveal
+const rv=document.querySelectorAll('.reveal');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on');}),{threshold:.1});
+rv.forEach(el=>io.observe(el));
+
+// Filter
+function filt(btn,cat){
+  document.querySelectorAll('.ftab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.pc').forEach(c=>{
+    const show=cat==='all'||c.dataset.cat===cat;
+    c.style.transition='opacity .4s,transform .4s';
+    c.style.opacity=show?'1':'.12';
+    c.style.transform=show?'':'scale(.94)';
+    c.style.pointerEvents=show?'':'none';
+  });
+}
+
+// Cart
+let cnt=0;
+const ctEl=document.getElementById('cttxt');
+function addC(btn){
+  cnt++;ctEl.textContent=`Cart (${cnt})`;
+  const orig=btn.textContent;
+  btn.textContent='✓ Added';
+  btn.style.borderColor='var(--ng)';btn.style.color='var(--ng)';btn.style.boxShadow='0 0 15px rgba(170,255,0,.3)';
+  setTimeout(()=>{btn.textContent=orig;btn.style.borderColor='';btn.style.color='';btn.style.boxShadow='';},1600);
+}
+
+// Stats counter
+function cu(el,target,suf=''){
+  let v=0;const inc=target/(1800/16);
+  const t=setInterval(()=>{v=Math.min(v+inc,target);el.textContent=Math.floor(v)+suf;if(v>=target)clearInterval(t);},16);
+}
+const so=new IntersectionObserver(es=>{
+  es.forEach(e=>{if(e.isIntersecting){cu(document.getElementById('s1'),20,'+');cu(document.getElementById('s2'),500,'+');cu(document.getElementById('s3'),12000,'+');cu(document.getElementById('s4'),50,'+');so.disconnect();}});
+},{threshold:.5});
+so.observe(document.querySelector('.stats-sec'));
+
+// Nav
+let last=0;const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>{const c=window.scrollY;nav.style.transition='transform .3s';nav.style.transform=(c>last&&c>80)?'translateY(-100%)':'';last=c;});
+</script>
+</body>
+</html>
